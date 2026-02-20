@@ -20,7 +20,13 @@ export const Header = () => {
   const isHomePage = location.pathname === "/";
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-
+  const [mounted, setMounted] = useState(false);
+  const headerClasses = !mounted
+      ? "py-1" // Значение по умолчанию (как на сервере)
+      : (isScrolled ? "py-0" : "py-1");
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -116,7 +122,7 @@ export const Header = () => {
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border transition-all duration-300 ${isScrolled ? 'py-0' : 'py-1'}`}>
+      <header className={`fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border transition-all duration-300 ${headerClasses}`}>
         <div className="section-container">
           <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-14 md:h-16' : 'h-16 md:h-20'}`}>
             {/* Logo */}

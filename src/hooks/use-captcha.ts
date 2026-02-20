@@ -15,10 +15,9 @@ export function useCaptcha() {
     }, []);
 
     const captchaParams = useMemo(() => ({
-        key: resetKey,
         sitekey: YANDEX_CLIENT_KEY,
         onSuccess: handleCaptchaSuccess,
-    }), [resetKey, handleCaptchaSuccess]);
+    }), [ handleCaptchaSuccess]);
 
-    return { captchaToken, resetCaptcha, captchaParams };
+    return { captchaToken, resetCaptcha, captchaParams, key: resetKey};
 }

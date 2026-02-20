@@ -29,7 +29,7 @@ export const ContactsSection = () => {
   const [consent, setConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const {resetCaptcha,captchaToken, captchaParams} = useCaptcha()
+  const {resetCaptcha,captchaToken, captchaParams, key} = useCaptcha()
 
   const validateField = (name: string, value: string): string | undefined => {
     switch (name) {
@@ -242,7 +242,7 @@ export const ContactsSection = () => {
               <div
                   className="flex justify-center"
               >
-                <SmartCaptcha {...captchaParams} language={'ru'}/>
+                <SmartCaptcha key={key} {...captchaParams} language={'ru'}/>
               </div>
               <p className="text-xs text-muted-foreground">
                 Отправляя форму, вы подтверждаете, что ознакомлены и согласны с{" "}

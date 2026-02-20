@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, {useState} from "react";
 import {Link} from "react-router-dom";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
@@ -8,8 +8,8 @@ import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,} from "
 import {AlertCircle, CheckCircle, Loader2, Send} from "lucide-react";
 import {toast} from "sonner";
 import {type ContactFormData, submitContactForm} from "@/lib/form-handler";
-import {SmartCaptcha} from "@yandex/smart-captcha";
 import {useCaptcha} from "@/hooks/use-captcha.ts";
+import {SmartCaptcha} from "@yandex/smart-captcha";
 
 interface ContactFormPopupProps {
     children: React.ReactNode;
@@ -36,7 +36,7 @@ export const ContactFormPopup = ({children, className}: ContactFormPopupProps) =
     const [consent, setConsent] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
-    const {captchaToken,resetCaptcha,captchaParams} = useCaptcha()
+    const {captchaToken,resetCaptcha,captchaParams, key} = useCaptcha()
 
     const validateField = (name: string, value: string): string | undefined => {
         switch (name) {
@@ -248,7 +248,7 @@ export const ContactFormPopup = ({children, className}: ContactFormPopupProps) =
                     </div>
                     <div className="flex justify-center"
                     >
-                        <SmartCaptcha {...captchaParams} language={'ru'}/>
+                        <SmartCaptcha key={key} {...captchaParams} language={'ru'}/>
                     </div>
                     <p className="text-xs text-muted-foreground">
                         Отправляя форму, вы подтверждаете, что ознакомлены и согласны с{" "}
